@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en-DK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will's Boards | Artisan Fingerboards</title>
+    <!-- Fonts: Playfair Display (Serif/Luxury) and Montserrat (Sans/Utility) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --color-bg: #FFFFFF;
+            --color-text-primary: #111111; /* Soft Black */
+            --color-text-secondary: #555555; /* Dark Grey */
+            --color-accent: #1a1a1a;
+            --color-border: #e5e5e5;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --spacing-unit: 1rem;
+            --container-width: 1440px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; }
+
+        /* --- UTILITY BAR --- */
+        .utility-bar {
+            background-color: #0d0d0d; 
+            color: #fff;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .utility-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        header.scrolled { border-bottom: 1px solid var(--color-border); }
+
+        .nav-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            /* FIX 1: This makes the mega menu relative to the whole bar, not the word */
+            position: relative; 
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            flex: 1;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            flex: 1;
+        }
+
+        .nav-item {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            padding: 25px 0; /* Increased padding for easier hover */
+            /* FIX 2: Removed position: relative so child ignores this boundary */
+            position: static; 
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .icon { width: 20px; height: 20px; cursor: pointer; opacity: 0.8; }
+
+        /* --- MEGA MENU (FIXED) --- */
+        .mega-menu {
+            position: absolute;
+            top: 100%; /* Sits exactly below the header */
+            left: 0;
+            width: 100%; /* Spans the full width of .nav-container */
+            background-color: #ffffff;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            display: none; /* Hidden by default */
+            padding: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            z-index: 2000; /* Ensures it sits ON TOP of hero image */
+        }
+
+        .nav-item:hover .mega-menu { display: block; }
+
+        .mm-content {
+            /* Content is already constrained by the width of the mega-menu parent (nav-container) */
+            /* We just add padding to match the grid */
+            width: 100%; 
+            display: flex;
+            padding: 0 40px; /* Aligns with page padding */
+        }
+
+        .mm-links {
+            width: 25%;
+            padding-right: 40px;
+            border-right: 1px solid var(--color-border);
+            text-align: left;
+        }
+
+        .mm-links h4 {
+            font-family: var(--font-serif);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #111;
+        }
+
+        .mm-links ul {
+            padding: 0;
+            margin: 0;
+        }
+
+        .mm-links li {
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            transition: color 0.2s;
+            display: block;
+        }
+
+        .mm-links li:hover { color: var(--color-text-primary); text-decoration: underline; }
+
+        .mm-visuals {
+            width: 75%;
+            padding-left: 40px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .mm-card { flex: 1; }
+        .mm-card img { height: 300px; width: 100%; object-fit: cover; margin-bottom: 15px; filter: grayscale(10%); }
+        .mm-card span { font-family: var(--font-serif); font-size: 1.1rem; color: #111; display: block; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #f4f4f4;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.95;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-shadow: 0 1px 4px rgba(255,255,255,0.8);
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            font-weight: 400;
+            color: #111;
+            text-shadow: 0 1px 4px rgba(255,255,255,0.8);
+        }
+
+        .btn-luxury {
+            display: inline-block;
+            background: rgba(255,255,255,0.8);
+            color: #111;
+            border: 1px solid #111;
+            padding: 15px 40px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-luxury:hover {
+            background: #111;
+            color: #fff;
+        }
+
+        /* --- BRAND SELECTOR / EDITORIAL --- */
+        .editorial-grid {
+            display: flex;
+            max-width: var(--container-width);
+            margin: 80px auto;
+            padding: 0 40px;
+            gap: 20px;
+        }
+
+        .editorial-card {
+            flex: 1;
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            group: cursor;
+        }
+
+        .editorial-card img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+
+        .editorial-card:hover img { transform: scale(1.05); }
+
+        .editorial-text {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .editorial-text h3 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .editorial-text p {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- PRODUCT GRID (PLP) --- */
+        .products-section {
+            max-width: var(--container-width);
+            margin: 0 auto 100px;
+            padding: 0 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .product-card {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-image-wrapper {
+            background-color: #f7f7f7;
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-img.hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+        }
+
+        .product-card:hover .product-img.hover { opacity: 1; }
+
+        .quickshop {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #fff;
+            padding: 12px 30px;
+            border: 1px solid #ddd;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .product-card:hover .quickshop {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .product-info { text-align: left; }
+
+        .brand-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        .product-price {
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #fff;
+            border-top: 1px solid var(--color-border);
+            padding: 80px 40px 40px;
+        }
+
+        .footer-content {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-col { width: 20%; }
+
+        .footer-col h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 15px;
+            font-size: 0.8rem;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .newsletter { width: 30%; }
+        
+        .email-input {
+            width: 100%;
+            border: 1px solid #ccc;
+            padding: 15px;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .btn-submit {
+            background-color: #0d0d0d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .disclaimer {
+            font-size: 0.7rem;
+            color: #777;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+
+        .a11y-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .editorial-grid { flex-direction: column; height: auto; }
+            .editorial-card { height: 400px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="utility-bar">
+        <div class="utility-content">
+            <span>DK English</span>
+            <span>Global Express Shipping Available</span>
+            <span>The Workshop</span>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header id="main-header">
+        <div class="nav-container">
+            <!-- Mega Menu Links -->
+            <ul class="nav-links">
+                <!-- 
+                     The class "nav-item" is now STATIC. 
+                     The dropdown will position itself relative to "nav-container".
+                -->
+                <li class="nav-item">
+                    Decks
+                    <!-- Split Mega Menu Implementation -->
+                    <div class="mega-menu">
+                        <div class="mm-content">
+                            <div class="mm-links">
+                                <h4>The Artisan Series</h4>
+                                <ul>
+                                    <li>Exotic Veneers</li>
+                                    <li>Split-Ply Graphics</li>
+                                    <li>Old School Shapes</li>
+                                    <li>Blank Maple</li>
+                                </ul>
+                                <br>
+                                <h4>Collaborations</h4>
+                                <ul>
+                                    <li>Artist Series</li>
+                                    <li>Team Signatures</li>
+                                </ul>
+                            </div>
+                            <div class="mm-visuals">
+                                <div class="mm-card">
+                                    <img src="./images/menu-collection.jpg" alt="The Collection">
+                                    <span>The Heritage Collection</span>
+                                </div>
+                                <div class="mm-card">
+                                    <img src="./images/menu-workshop.jpg" alt="Workshop">
+                                    <span>The Workshop</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">Trucks & Wheels</li>
+                <li class="nav-item">Obstacles</li>
+                <li class="nav-item">Limited</li>
+            </ul>
+
+            <!-- Logo -->
+            <a href="#" class="logo">WILL'S BOARDS</a>
+
+            <!-- Icons -->
+            <div class="nav-icons">
+                <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
+                <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div>
+                <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+                <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <img src="./images/hero-campaign.jpg" class="hero-bg-img" alt="Campaign Hero">
+        <div class="hero-content">
+            <p class="hero-eyebrow">Precision in Miniature</p>
+            <h1 class="hero-title">Engineering Meets<br>Artistry.</h1>
+            <button class="btn-luxury">Shop The Collection</button>
+        </div>
+    </section>
+
+    <!-- EDITORIAL / BRAND SELECTOR -->
+    <section class="editorial-grid">
+        <div class="editorial-card">
+            <img src="./images/editorial-decks.jpg" alt="Craftsmanship">
+            <div class="editorial-text">
+                <h3>HANDCRAFTED</h3>
+                <p>5-Ply Maple Construction</p>
+            </div>
+        </div>
+        <div class="editorial-card">
+            <img src="./images/editorial-parks.jpg" alt="Obstacles">
+            <div class="editorial-text">
+                <h3>CONCRETE</h3>
+                <p>Realistic Scale Obstacles</p>
+            </div>
+        </div>
+        <div class="editorial-card">
+            <img src="./images/editorial-parts.jpg" alt="Parts">
+            <div class="editorial-text">
+                <h3>PRECISION</h3>
+                <p>Tuned Trucks & Wheels</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT GRID -->
+    <section class="products-section">
+        <div class="section-header">
+            <p style="font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom:10px;">The Archives</p>
+            <h2>New Arrivals</h2>
+        </div>
+
+        <div class="product-grid">
+            
+            <!-- Product 1: The Deck -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="./images/product-deck-main.jpg" class="product-img" alt="Rosewood Deck">
+                    <img src="./images/product-deck-hover.jpg" class="product-img hover" alt="Deck Ply Detail">
+                    <button class="quickshop">QUICKSHOP</button>
+                    <div style="position:absolute; top:15px; right:15px; opacity:0.6;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+                </div>
+                <div class="product-info">
+                    <span class="brand-label">Will's Signature</span>
+                    <h3 class="product-title">The Rosewood Inlay - 34mm</h3>
+                    <p class="product-price">345,00 DKK</p>
+                </div>
+            </div>
+
+            <!-- Product 2: The Obstacle -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="./images/product-obstacle-main.jpg" class="product-img" alt="Jersey Barrier">
+                    <img src="./images/product-obstacle-hover.jpg" class="product-img hover" alt="Concrete Texture">
+                    <button class="quickshop">QUICKSHOP</button>
+                    <div style="position:absolute; top:15px; right:15px; opacity:0.6;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+                </div>
+                <div class="product-info">
+                    <span class="brand-label">Parks & Plazas</span>
+                    <h3 class="product-title">Street Jersey Barrier</h3>
+                    <p class="product-price">225,00 DKK</p>
+                </div>
+            </div>
+
+            <!-- Product 3: The Wheels -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="./images/product-wheels-main.jpg" class="product-img" alt="Urethane Wheels">
+                    <img src="./images/product-wheels-hover.jpg" class="product-img hover" alt="Bearing Detail">
+                    <button class="quickshop">QUICKSHOP</button>
+                    <div style="position:absolute; top:15px; right:15px; opacity:0.6;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+                </div>
+                <div class="product-info">
+                    <span class="brand-label">Performance Parts</span>
+                    <h3 class="product-title">CNC Urethane Wheels - 65D</h3>
+                    <p class="product-price">295,00 DKK</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h5>About Will's Boards</h5>
+                <ul>
+                    <li>Our Heritage</li>
+                    <li>The Craftsmen</li>
+                    <li>Sustainability</li>
+                    <li>Events</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Account</h5>
+                <ul>
+                    <li>My Account</li>
+                    <li>Track Order</li>
+                    <li>Wishlist</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Customer Service</h5>
+                <ul>
+                    <li>Shipping Info</li>
+                    <li>Deck Concave Guide</li>
+                    <li>Maintenance</li>
+                    <li>Contact Us</li>
+                </ul>
+            </div>
+            <div class="newsletter">
+                <h5>Join The Inner Circle</h5>
+                <p class="disclaimer" style="margin-bottom:15px; font-style:italic; font-family:var(--font-serif);">
+                    First access to limited drops, exotic veneers, and prototypes.
+                </p>
+                <form>
+                    <input type="email" class="email-input" placeholder="ENTER EMAIL ADDRESS">
+                    <button type="button" class="btn-submit">SUBMIT</button>
+                </form>
+                <p class="disclaimer">
+                    By signing up, you consent to our Privacy Policy.
+                </p>
+            </div>
+        </div>
+        
+        <div style="margin-top: 60px; text-align: center; font-size: 0.65rem; color: #999;">
+            &copy; COPYRIGHT 2026 WILL'S BOARDS MEDIA LLC
+        </div>
+    </footer>
+
+    <!-- ACCESSIBILITY ICON -->
+    <div class="a11y-widget">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+    </div>
+
+    <script>
+        // Sticky Header Logic
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+
+</body>
+</html>
